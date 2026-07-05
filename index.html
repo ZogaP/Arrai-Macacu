@@ -1,0 +1,1423 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arraiá da Turma 🌽 — Confirme sua presença!</title>
+  <meta name="description" content="Organize o cardápio da sua Festa Junina! Confirme presença e escolha o que vai levar pro Arraiá da Turma.">
+
+  <!-- Google Fonts: fontes divertidas e festivas -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==============================================
+       RESET & VARIÁVEIS DE DESIGN
+       ============================================== */
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      /* Paleta Festa Junina */
+      --vermelho: #D32F2F;
+      --vermelho-escuro: #B71C1C;
+      --amarelo: #FFC107;
+      --amarelo-claro: #FFD54F;
+      --azul: #1565C0;
+      --azul-claro: #42A5F5;
+      --verde: #2E7D32;
+      --laranja: #E65100;
+      --madeira: #5D4037;
+      --madeira-clara: #8D6E63;
+      --palha: #FFF8E1;
+      --palha-escura: #FFECB3;
+      --texto: #3E2723;
+      --branco: #FFFDE7;
+
+      /* Tipografia */
+      --font-display: 'Lilita One', cursive;
+      --font-body: 'Nunito', sans-serif;
+
+      /* Sombras */
+      --sombra-card: 0 8px 32px rgba(93, 64, 55, 0.18);
+      --sombra-botao: 0 4px 14px rgba(211, 47, 47, 0.35);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--palha);
+      color: var(--texto);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ==============================================
+       BANDEIRINHAS ANIMADAS (CSS puro)
+       ============================================== */
+    .bandeirinhas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 100;
+      pointer-events: none;
+      overflow: hidden;
+      height: 70px;
+    }
+
+    .bandeirinhas-row {
+      display: flex;
+      position: relative;
+      animation: balanca 3s ease-in-out infinite;
+      transform-origin: top center;
+    }
+
+    /* Linha de barbante */
+    .bandeirinhas-row::before {
+      content: '';
+      position: absolute;
+      top: 8px;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--madeira);
+      z-index: 1;
+    }
+
+    .bandeirinha {
+      width: 36px;
+      height: 44px;
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      flex-shrink: 0;
+      margin: 8px 4px 0;
+      position: relative;
+      z-index: 2;
+      animation: bandeirinha-swing 2.5s ease-in-out infinite alternate;
+    }
+
+    .bandeirinha:nth-child(odd) { animation-delay: -0.5s; }
+
+    .bandeirinha:nth-child(5n+1) { background: var(--vermelho); }
+    .bandeirinha:nth-child(5n+2) { background: var(--amarelo); }
+    .bandeirinha:nth-child(5n+3) { background: var(--azul); }
+    .bandeirinha:nth-child(5n+4) { background: var(--verde); }
+    .bandeirinha:nth-child(5n+5) { background: var(--laranja); }
+
+    @keyframes balanca {
+      0%, 100% { transform: rotate(-1deg); }
+      50% { transform: rotate(1deg); }
+    }
+
+    @keyframes bandeirinha-swing {
+      0% { transform: rotate(-3deg); }
+      100% { transform: rotate(3deg); }
+    }
+
+    /* ==============================================
+       PADRÃO XADREZ DE FUNDO
+       ============================================== */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-image:
+        linear-gradient(45deg, rgba(211, 47, 47, 0.03) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(211, 47, 47, 0.03) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, rgba(211, 47, 47, 0.03) 75%),
+        linear-gradient(-45deg, transparent 75%, rgba(211, 47, 47, 0.03) 75%);
+      background-size: 40px 40px;
+      background-position: 0 0, 0 20px, 20px -20px, -20px 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ==============================================
+       HERO / CABEÇALHO
+       ============================================== */
+    .hero {
+      position: relative;
+      padding: 100px 20px 60px;
+      text-align: center;
+      background: linear-gradient(135deg, var(--vermelho) 0%, var(--laranja) 50%, var(--amarelo) 100%);
+      overflow: hidden;
+    }
+
+    /* Efeito de luz/brilho */
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle at 30% 50%, rgba(255,255,255,0.15) 0%, transparent 50%);
+      animation: brilho 8s ease-in-out infinite;
+    }
+
+    @keyframes brilho {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(5%, 3%); }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-emoji {
+      font-size: 3.5rem;
+      display: block;
+      margin-bottom: 10px;
+      animation: pula 1.5s ease-in-out infinite;
+    }
+
+    @keyframes pula {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 7vw, 4rem);
+      color: var(--branco);
+      text-shadow: 3px 3px 0 rgba(0,0,0,0.2), 0 0 40px rgba(255,193,7,0.4);
+      letter-spacing: 2px;
+      animation: titulo-entrada 1s ease-out;
+    }
+
+    @keyframes titulo-entrada {
+      from { opacity: 0; transform: translateY(-30px) scale(0.9); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .hero p {
+      font-size: clamp(1rem, 3vw, 1.3rem);
+      color: rgba(255, 253, 231, 0.92);
+      margin-top: 14px;
+      font-weight: 600;
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.5;
+    }
+
+    .hero-data {
+      display: inline-block;
+      margin-top: 20px;
+      background: rgba(0,0,0,0.18);
+      backdrop-filter: blur(6px);
+      padding: 10px 24px;
+      border-radius: 30px;
+      color: var(--branco);
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 0.5px;
+    }
+
+    /* Onda decorativa na base do hero */
+    .hero-wave {
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 100%;
+      z-index: 3;
+    }
+
+    .hero-wave svg {
+      display: block;
+      width: 100%;
+      height: 50px;
+    }
+
+    /* ==============================================
+       MAPA E DETALHES DE LOCALIZAÇÃO
+       ============================================== */
+    .local-info {
+      margin-top: 15px;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: var(--texto);
+    }
+    
+    .local-info p {
+      margin-bottom: 8px;
+    }
+
+    .local-endereco {
+      font-weight: 700;
+      color: var(--madeira);
+      background: var(--palha-escura);
+      padding: 10px 14px;
+      border-radius: 10px;
+      display: inline-block;
+      margin-bottom: 12px;
+      border: 1px dashed var(--madeira-clara);
+    }
+
+    .mapa-container {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      padding-top: 56.25%; /* Aspect ratio 16:9 */
+      border-radius: 12px;
+      border: 2px solid var(--palha-escura);
+      margin-top: 15px;
+    }
+
+    .mapa-container iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      right: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    /* ==============================================
+       CONTEÚDO PRINCIPAL
+       ============================================== */
+    main {
+      position: relative;
+      z-index: 1;
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 30px 16px 60px;
+    }
+
+    /* ==============================================
+       CARD GENÉRICO
+       ============================================== */
+    .card {
+      background: #FFFFFF;
+      border-radius: 20px;
+      padding: 30px 24px;
+      margin-bottom: 30px;
+      box-shadow: var(--sombra-card);
+      border: 2px solid var(--palha-escura);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Fita decorativa no topo do card */
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--vermelho) 0px, var(--vermelho) 20px,
+        var(--branco) 20px, var(--branco) 22px,
+        var(--amarelo) 22px, var(--amarelo) 42px,
+        var(--branco) 42px, var(--branco) 44px,
+        var(--azul) 44px, var(--azul) 64px,
+        var(--branco) 64px, var(--branco) 66px,
+        var(--verde) 66px, var(--verde) 86px,
+        var(--branco) 86px, var(--branco) 88px
+      );
+    }
+
+    .card-titulo {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      color: var(--madeira);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .card-subtitulo {
+      font-size: 0.9rem;
+      color: var(--madeira-clara);
+      margin-bottom: 22px;
+      line-height: 1.4;
+    }
+
+    /* ==============================================
+       FORMULÁRIO
+       ============================================== */
+    .form-grupo {
+      margin-bottom: 18px;
+    }
+
+    .form-grupo label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--madeira);
+      margin-bottom: 6px;
+      letter-spacing: 0.3px;
+    }
+
+    .form-grupo input,
+    .form-grupo select {
+      width: 100%;
+      padding: 14px 16px;
+      border: 2px solid var(--palha-escura);
+      border-radius: 12px;
+      font-family: var(--font-body);
+      font-size: 1rem;
+      color: var(--texto);
+      background: var(--palha);
+      transition: all 0.3s ease;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+
+    .form-grupo select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%235D4037' viewBox='0 0 16 16'%3E%3Cpath d='M1.5 5.5l6.5 6 6.5-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      padding-right: 40px;
+      cursor: pointer;
+    }
+
+    .form-grupo input:focus,
+    .form-grupo select:focus {
+      outline: none;
+      border-color: var(--amarelo);
+      box-shadow: 0 0 0 4px rgba(255, 193, 7, 0.2);
+      background: #FFFFFF;
+    }
+
+    .form-grupo input::placeholder {
+      color: #B0A090;
+    }
+
+    /* Campo condicional "Outro" */
+    #campo-outro {
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: max-height 0.4s ease, opacity 0.3s ease, margin 0.3s ease;
+      margin-top: 0;
+    }
+
+    #campo-outro.visivel {
+      max-height: 100px;
+      opacity: 1;
+      margin-top: 12px;
+    }
+
+    #campo-outro input {
+      width: 100%;
+      padding: 14px 16px;
+      border: 2px dashed var(--amarelo);
+      border-radius: 12px;
+      font-family: var(--font-body);
+      font-size: 1rem;
+      color: var(--texto);
+      background: rgba(255, 193, 7, 0.08);
+      transition: all 0.3s ease;
+    }
+
+    #campo-outro input:focus {
+      outline: none;
+      border-style: solid;
+      border-color: var(--amarelo);
+      box-shadow: 0 0 0 4px rgba(255, 193, 7, 0.2);
+      background: #FFFFFF;
+    }
+
+    /* Botão de confirmar */
+    .btn-confirmar {
+      width: 100%;
+      padding: 16px;
+      background: linear-gradient(135deg, var(--vermelho) 0%, var(--vermelho-escuro) 100%);
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      letter-spacing: 1px;
+      cursor: pointer;
+      box-shadow: var(--sombra-botao);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-confirmar::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(
+        to bottom right,
+        rgba(255,255,255,0.15) 0%,
+        transparent 50%
+      );
+      transition: transform 0.5s ease;
+    }
+
+    .btn-confirmar:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(211, 47, 47, 0.45);
+    }
+
+    .btn-confirmar:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    /* Feedback visual ao confirmar */
+    .btn-confirmar.sucesso {
+      background: linear-gradient(135deg, var(--verde) 0%, #1B5E20 100%) !important;
+      box-shadow: 0 4px 14px rgba(46, 125, 50, 0.35) !important;
+    }
+
+    /* ==============================================
+       TOAST / NOTIFICAÇÃO
+       ============================================== */
+    .toast {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: var(--verde);
+      color: #fff;
+      padding: 14px 28px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.25);
+      z-index: 1000;
+      opacity: 0;
+      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      text-align: center;
+      max-width: 90%;
+    }
+
+    .toast.mostrar {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .toast.erro {
+      background: var(--vermelho);
+    }
+
+    /* ==============================================
+       MURAL DO ARRAIÁ (Lista de Confirmados)
+       ============================================== */
+    .lista-vazia {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--madeira-clara);
+    }
+
+    .lista-vazia .emoji-vazio {
+      font-size: 3rem;
+      display: block;
+      margin-bottom: 10px;
+      opacity: 0.7;
+    }
+
+    .lista-vazia p {
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    /* Cada item confirmado */
+    .confirmado-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 16px;
+      background: var(--palha);
+      border-radius: 14px;
+      margin-bottom: 10px;
+      border: 1.5px solid var(--palha-escura);
+      animation: entrada-item 0.4s ease-out;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .confirmado-item:hover {
+      transform: translateX(4px);
+      box-shadow: 0 4px 12px rgba(93, 64, 55, 0.1);
+    }
+
+    @keyframes entrada-item {
+      from { opacity: 0; transform: translateY(10px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .confirmado-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: #fff;
+      flex-shrink: 0;
+      text-transform: uppercase;
+    }
+
+    .confirmado-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .confirmado-nome {
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--madeira);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .confirmado-item-nome {
+      font-size: 0.85rem;
+      color: var(--madeira-clara);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 2px;
+    }
+
+    .confirmado-item-nome .emoji {
+      font-size: 1rem;
+    }
+
+    .confirmado-remover {
+      background: none;
+      border: none;
+      font-size: 1.2rem;
+      cursor: pointer;
+      opacity: 0.4;
+      transition: all 0.2s ease;
+      padding: 6px;
+      border-radius: 8px;
+      flex-shrink: 0;
+    }
+
+    .confirmado-remover:hover {
+      opacity: 1;
+      background: rgba(211, 47, 47, 0.1);
+      color: var(--vermelho);
+    }
+
+    /* Contador */
+    .contador {
+      text-align: center;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 2px dashed var(--palha-escura);
+      font-weight: 700;
+      color: var(--madeira-clara);
+      font-size: 0.9rem;
+    }
+
+    .contador span {
+      color: var(--vermelho);
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+    }
+
+    /* ==============================================
+       INDICADOR DE CONEXÃO FIREBASE
+       ============================================== */
+    .status-conexao {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #E0E0E0;
+      display: inline-block;
+      margin-left: 8px;
+      vertical-align: middle;
+      transition: background 0.4s ease;
+      position: relative;
+    }
+
+    .status-conexao.conectado {
+      background: #4CAF50;
+      box-shadow: 0 0 8px rgba(76, 175, 80, 0.5);
+    }
+
+    .status-conexao.conectado::after {
+      content: '';
+      position: absolute;
+      top: -3px;
+      left: -3px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: rgba(76, 175, 80, 0.3);
+      animation: pulso-status 2s ease-in-out infinite;
+    }
+
+    @keyframes pulso-status {
+      0%, 100% { transform: scale(1); opacity: 0.5; }
+      50% { transform: scale(1.4); opacity: 0; }
+    }
+
+    /* Loading spinner para carregamento inicial */
+    .carregando {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--madeira-clara);
+    }
+
+    .carregando .spinner {
+      width: 36px;
+      height: 36px;
+      border: 4px solid var(--palha-escura);
+      border-top-color: var(--vermelho);
+      border-radius: 50%;
+      animation: gira 0.8s linear infinite;
+      margin: 0 auto 12px;
+    }
+
+    @keyframes gira {
+      to { transform: rotate(360deg); }
+    }
+
+    /* ==============================================
+       RODAPÉ
+       ============================================== */
+    footer {
+      text-align: center;
+      padding: 30px 20px 40px;
+      color: var(--madeira-clara);
+      font-size: 0.85rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    footer .emojis-rodape {
+      font-size: 1.5rem;
+      display: block;
+      margin-bottom: 8px;
+      letter-spacing: 6px;
+    }
+
+    /* ==============================================
+       PARTÍCULAS / FOGOS (decoração)
+       ============================================== */
+    .particulas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .particula {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      opacity: 0;
+      animation: flutua 6s ease-in-out infinite;
+    }
+
+    @keyframes flutua {
+      0% { opacity: 0; transform: translateY(100vh) rotate(0deg); }
+      20% { opacity: 0.6; }
+      80% { opacity: 0.3; }
+      100% { opacity: 0; transform: translateY(-10vh) rotate(720deg); }
+    }
+
+    /* ==============================================
+       RESPONSIVIDADE
+       ============================================== */
+    @media (max-width: 480px) {
+      .hero { padding: 90px 16px 50px; }
+      .card { padding: 24px 18px; border-radius: 16px; }
+      .bandeirinha { width: 28px; height: 36px; margin: 8px 3px 0; }
+      .confirmado-item { padding: 12px; gap: 10px; }
+      .confirmado-avatar { width: 38px; height: 38px; font-size: 1.1rem; }
+    }
+
+    @media (min-width: 768px) {
+      main { padding: 40px 20px 80px; }
+      .card { padding: 36px 32px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================
+       BANDEIRINHAS DECORATIVAS (topo fixo)
+       ======================================== -->
+  <div class="bandeirinhas" aria-hidden="true">
+    <div class="bandeirinhas-row" id="bandeirinhas-row">
+      <!-- Geradas via JavaScript -->
+    </div>
+  </div>
+
+  <!-- ========================================
+       PARTÍCULAS DECORATIVAS DE FUNDO
+       ======================================== -->
+  <div class="particulas" id="particulas" aria-hidden="true"></div>
+
+  <!-- ========================================
+       HERO / CABEÇALHO
+       ======================================== -->
+  <header class="hero">
+    <div class="hero-content">
+      <span class="hero-emoji" aria-hidden="true">🌽🔥🎶</span>
+      <h1>Arraiá da Turma</h1>
+      <p>Confirme sua presença e escolha o que vai trazer. 🤠</p>
+      <div class="hero-data">📅 Sábado, 18 de Julho • 16:00</div>
+    </div>
+    <!-- Onda SVG decorativa -->
+    <div class="hero-wave">
+      <svg viewBox="0 0 1440 50" preserveAspectRatio="none">
+        <path d="M0,25 C360,50 720,0 1080,25 C1260,37 1380,15 1440,25 L1440,50 L0,50 Z" fill="#FFF8E1"/>
+      </svg>
+    </div>
+  </header>
+
+  <!-- ========================================
+       CONTEÚDO PRINCIPAL
+       ======================================== -->
+  <main>
+
+    <!-- ======== FORMULÁRIO DE CONFIRMAÇÃO ======== -->
+    <section class="card" id="formulario-card">
+      <h2 class="card-titulo">📝 Confirme sua Presença</h2>
+      <p class="card-subtitulo">Preencha seu nome e escolha o que vai levar pro arraiá!</p>
+
+      <form id="form-confirmacao" autocomplete="off">
+        <!-- Campo: Nome -->
+        <div class="form-grupo">
+          <label for="input-nome">Seu Nome</label>
+          <input
+            type="text"
+            id="input-nome"
+            placeholder="Ex: Maria do Socorro"
+            maxlength="50"
+            required
+          >
+        </div>
+
+        <!-- Campo: Item que vai levar -->
+        <div class="form-grupo">
+          <label for="select-item">O que você vai levar?</label>
+          <select id="select-item" required>
+            <option value="" disabled selected>Escolha um item...</option>
+            
+            <optgroup label="🌽 Comidas Típicas Salgadas">
+              <option value="🌽 Milho cozido">🌽 Milho cozido</option>
+              <option value="🌭 Cachorro-quente">🌭 Cachorro-quente</option>
+              <option value="🍵 Caldo verde">🍵 Caldo verde</option>
+              <option value="🥣 Caldo de aipim">🥣 Caldo de aipim</option>
+              <option value="🍢 Salsichão">🍢 Salsichão</option>
+              <option value="🥟 Pastel">🥟 Pastel</option>
+            </optgroup>
+
+            <optgroup label="🍰 Doces Tradicionais">
+              <option value="🥜 Pé de moleque + refri">🥜 Pé de moleque + refri</option>
+              <option value="🍬 Paçoca + refri">🍬 Paçoca + refri</option>
+              <option value="🥥 Cocada">🥥 Cocada</option>
+              <option value="🍬 Pé de moça">🍬 Pé de moça</option>
+              <option value="🍮 Pingo de leite">🍮 Pingo de leite</option>
+              <option value="🍭 Maçã do amor">🍭 Maçã do amor</option>
+              <option value="🍰 Bolo de milho">🍰 Bolo de milho</option>
+              <option value="🧁 Bolo de fubá">🧁 Bolo de fubá</option>
+              <option value="🍰 Bolo de cenoura">🍰 Bolo de cenoura</option>
+              <option value="🍡 Marshmallow + Refrigerante">🍡 Marshmallow + Refrigerante</option>
+              <option value="🍮 Cuscuz">🍮 Cuscuz</option>
+            </optgroup>
+
+            <optgroup label="🍟 Lanches e Petiscos">
+              <option value="🥜 Amendoim salgado + refri">🥜 Pacote Amendoim salgado + refrigerante</option>
+              <option value="🍕 Mini pizzas">🍕 Mini pizzas</option>
+              <option value="🍟 Salgadinho">🍟 Salgadinho</option>
+            </optgroup>
+
+            <optgroup label="✏️ Outras Opções">
+              <option value="outro">✏️ Outro (digitar)</option>
+            </optgroup>
+          </select>
+        </div>
+
+        <!-- Campo condicional: Outro -->
+        <div id="campo-outro">
+          <input
+            type="text"
+            id="input-outro"
+            placeholder="Digite o item que vai levar..."
+            maxlength="40"
+          >
+        </div>
+
+        <!-- Botão de Confirmar -->
+        <button type="submit" class="btn-confirmar" id="btn-confirmar">
+          🎉 Confirmar Presença
+        </button>
+      </form>
+    </section>
+
+    <!-- ======== CARD DO PIX (Pagamento Obrigatório) ======== -->
+    <section class="card" id="pix-card">
+      <h2 class="card-titulo">💸 Pagamento do Pix</h2>
+      <p class="card-subtitulo">Para garantir a sua entrada e confirmar presença, realize o Pix de R$ 15,00 abaixo:</p>
+      
+      <div style="background: var(--palha); padding: 16px; border-radius: 12px; border: 1.5px dashed var(--amarelo); text-align: center; margin-bottom: 15px;">
+        <span style="font-weight: 700; color: var(--madeira); display: block; margin-bottom: 4px;">Beneficiário:</span>
+        <span style="font-size: 1rem; color: var(--texto); font-weight: 800; display: block; margin-bottom: 12px;">Natan Bitencourt de Carvalho</span>
+        
+        <span style="font-weight: 700; color: var(--madeira); display: block; margin-bottom: 4px;">Valor:</span>
+        <span style="font-size: 1.3rem; color: var(--vermelho); font-family: var(--font-display); display: block; margin-bottom: 15px;">R$ 15,00</span>
+
+        <!-- QR Code do Pix -->
+        <div style="margin: 0 auto 20px; width: 170px; height: 170px; background: #fff; padding: 12px; border-radius: 12px; border: 2px solid var(--palha-escura); display: flex; align-items: center; justify-content: center;">
+          <img 
+            src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=00020126360014BR.GOV.BCB.PIX0114%2B5521971476519520400005303986540515.005802BR5925Natan Bitencourt de Carva6009SAO PAULO62140510KJgTb3JtWK63043C9E" 
+            alt="QR Code Pix" 
+            style="width: 146px; height: 146px; display: block;"
+          >
+        </div>
+
+        <span style="font-weight: 700; color: var(--madeira); display: block; margin-bottom: 6px; font-size: 0.9rem;">Ou copie o código Pix abaixo (Copia e Cola):</span>
+        <div style="position: relative; display: flex; align-items: center; background: #fff; border: 2px solid var(--palha-escura); border-radius: 8px; padding: 10px 12px;">
+          <input 
+            type="text" 
+            id="pix-code" 
+            value="00020126360014BR.GOV.BCB.PIX0114+5521971476519520400005303986540515.005802BR5925Natan Bitencourt de Carva6009SAO PAULO62140510KJgTb3JtWK63043C9E" 
+            readonly 
+            style="border: none; background: transparent; font-family: monospace; font-size: 0.8rem; width: 100%; color: var(--texto); outline: none;"
+          >
+          <button 
+            id="btn-copy-pix" 
+            style="background: var(--azul); color: white; border: none; padding: 8px 12px; border-radius: 6px; cursor: pointer; font-weight: 700; font-size: 0.85rem; margin-left: 10px; flex-shrink: 0; transition: background 0.2s;"
+            type="button"
+          >
+            Copiar
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======== MURAL DO ARRAIÁ (Lista de Confirmados) ======== -->
+    <section class="card" id="mural-card">
+      <h2 class="card-titulo">🎪 Mural do Arraiá <span class="status-conexao" id="status-conexao" title="Conectando ao Firebase..."></span></h2>
+      <p class="card-subtitulo">Veja quem já confirmou e o que cada um vai trazer! <em style="font-size:0.8rem; opacity:0.6;">(atualiza em tempo real)</em></p>
+
+      <div id="lista-confirmados">
+        <!-- Loading inicial enquanto Firestore conecta -->
+        <div class="carregando">
+          <div class="spinner"></div>
+          <p>Conectando ao banco de dados...</p>
+        </div>
+      </div>
+
+      <div class="contador" id="contador">
+        <!-- Gerado via JavaScript -->
+      </div>
+    </section>
+
+    <!-- ======== CARD DO MAPA / LOCALIZAÇÃO ======== -->
+    <section class="card" id="localizacao-card">
+      <h2 class="card-titulo">📍 Como Chegar</h2>
+      <p class="card-subtitulo">Confira o endereço e o mapa do nosso arraiá!</p>
+      
+      <div class="local-info">
+        <div class="local-endereco">
+          📍 Estrada Dona Leopoldina, 615 — Lot. Santa Luzia — Cachoeiras de Macacu<br><strong>(Chalé Leopoldina • Festas e Eventos)</strong>
+        </div>
+        
+        <!-- Foto da Fachada -->
+        <div style="margin: 15px 0 20px; text-align: center;">
+          <span style="font-weight: 700; color: var(--madeira); display: block; margin-bottom: 8px; font-size: 0.95rem;">Foto do local para facilitar a identificação:</span>
+          <img 
+            src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAH1Iulp7DvXdAjBweW3E92A5ndpglUKG8EAWcl4c_lgSrefMRideq4ARpew9P4udYqYZhn5UAs4B4RqhJ6PO3BlIcPCWfql-VRAQSmpLUbmP8KDDEp-Xvo_4qB2OGrZ3KCuaHuhX-7manbs=w1600-h1200" 
+            alt="Fachada do Chalé Leopoldina" 
+            style="width: 100%; max-height: 250px; object-fit: cover; border-radius: 12px; border: 2px solid var(--palha-escura); box-shadow: 0 4px 12px rgba(0,0,0,0.08);"
+          >
+        </div>
+
+        <p style="margin-bottom: 15px;">Use o mapa interativo abaixo ou clique no botão para traçar a rota diretamente no seu GPS:</p>
+        
+        <div style="text-align: center; margin-bottom: 20px;">
+          <a 
+            href="https://maps.app.goo.gl/yW7fv3QHBsi5EHH49" 
+            target="_blank" 
+            rel="noopener" 
+            style="display: inline-flex; align-items: center; gap: 8px; background: var(--verde); color: white; text-decoration: none; padding: 12px 24px; border-radius: 30px; font-weight: 700; font-size: 0.95rem; box-shadow: 0 4px 10px rgba(76, 175, 80, 0.3); transition: transform 0.2s;"
+            onmouseover="this.style.transform='translateY(-2px)'"
+            onmouseout="this.style.transform='translateY(0)'"
+          >
+            🚗 Abrir no Google Maps / Waze
+          </a>
+        </div>
+      </div>
+
+      <div class="mapa-container">
+        <!-- Mapa incorporado do Google Maps para o endereço fornecido -->
+        <iframe 
+          src="https://maps.google.com/maps?q=Chal%C3%A9%20Leopoldina%20%E2%80%A2%20Festas%20e%20Eventos%2C%20Cachoeiras%20de%20Macacu%20-%20RJ&t=&z=16&ie=UTF8&iwloc=&output=embed" 
+          allowfullscreen="" 
+          loading="lazy" 
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================
+       RODAPÉ
+       ======================================== -->
+  <footer>
+    <span class="emojis-rodape" aria-hidden="true">🏮🔥🌽🎶🤠</span>
+    <p>Feito com ❤️ pra reunir a família e os amigos</p>
+    <p style="margin-top: 4px; opacity: 0.7;">Arraiá da Turma © 2025</p>
+  </footer>
+
+  <!-- ========================================
+       TOAST (notificação)
+       ======================================== -->
+  <div class="toast" id="toast"></div>
+
+  <!-- ========================================
+       JAVASCRIPT — Firebase Firestore (tempo real)
+       ======================================== -->
+  <script type="module">
+    /* ==============================================
+       FIREBASE — Importação via CDN (SDK Modular)
+       ============================================== */
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.8.1/firebase-app.js';
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      deleteDoc,
+      doc,
+      query,
+      orderBy,
+      onSnapshot,
+      getDocs
+    } from 'https://www.gstatic.com/firebasejs/11.8.1/firebase-firestore.js';
+
+    /* ---------- Configuração do projeto Firebase ---------- */
+    const firebaseConfig = {
+      apiKey: "AIzaSyCaEUlvCUsYtH_IiAN58xMOBzJBmuWa0t4",
+      authDomain: "arraia-a7f7a.firebaseapp.com",
+      projectId: "arraia-a7f7a",
+      storageBucket: "arraia-a7f7a.firebasestorage.app",
+      messagingSenderId: "878043358346",
+      appId: "1:878043358346:web:1007e0187c20f35e4df973",
+      measurementId: "G-M25QB3MG9Y"
+    };
+
+    /* ---------- Inicialização ---------- */
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const confirmadosRef = collection(db, 'confirmados');
+
+    /* ==============================================
+       REFERÊNCIAS DO DOM
+       ============================================== */
+    const form = document.getElementById('form-confirmacao');
+    const inputNome = document.getElementById('input-nome');
+    const selectItem = document.getElementById('select-item');
+    const campoOutro = document.getElementById('campo-outro');
+    const inputOutro = document.getElementById('input-outro');
+    const btnConfirmar = document.getElementById('btn-confirmar');
+    const listaEl = document.getElementById('lista-confirmados');
+    const contadorEl = document.getElementById('contador');
+    const toastEl = document.getElementById('toast');
+    const statusEl = document.getElementById('status-conexao');
+
+    /* ==============================================
+       ESTADO LOCAL (cache dos dados do Firestore)
+       ============================================== */
+    let confirmadosCache = [];  // Array de { id, nome, item, timestamp }
+
+    /* ==============================================
+       FIRESTORE — Listener em tempo real (onSnapshot)
+       Atualiza a lista automaticamente quando qualquer
+       pessoa adiciona ou remove um convidado.
+       ============================================== */
+    const q = query(confirmadosRef, orderBy('timestamp', 'asc'));
+
+    onSnapshot(q, (snapshot) => {
+      // Converte os docs do Firestore em array
+      confirmadosCache = snapshot.docs.map(docSnap => ({
+        id: docSnap.id,
+        ...docSnap.data()
+      }));
+
+      // Atualiza status de conexão
+      statusEl.classList.add('conectado');
+      statusEl.title = 'Conectado ao Firebase — sincronização em tempo real';
+
+      // Re-renderiza a lista com os dados novos
+      renderizarLista();
+      // Atualiza a disponibilidade dos itens no select
+      atualizarOpcoesDisponiveis();
+    }, (error) => {
+      console.error('Erro ao ouvir Firestore:', error);
+      statusEl.classList.remove('conectado');
+      statusEl.title = 'Sem conexão com o banco de dados';
+      mostrarToast('Erro de conexão com o banco de dados 😢', true);
+    });
+
+    /* ==============================================
+       DISPONIBILIDADE DE ITENS (Limites de 1 ou 2)
+       ============================================== */
+    // Itens específicos que podem ser escolhidos até 2 vezes
+    const itensDuplos = [
+      "🌽 Milho cozido",
+      "🌭 Cachorro-quente",
+      "🍢 Salsichão",
+      "🥟 Pastel",
+      "🍬 Paçoca + refri",
+      "🍕 Mini pizzas",
+      "🍟 Salgadinho"
+    ];
+
+    function obterLimiteItem(itemName) {
+      // Se estiver na lista de itens duplos, o limite é 2. Caso contrário, o limite é 1.
+      return itensDuplos.includes(itemName) ? 2 : 1;
+    }
+
+    function atualizarOpcoesDisponiveis() {
+      // Conta quantas vezes cada item foi escolhido
+      const contagem = {};
+      confirmadosCache.forEach(c => {
+        const itemNormalizado = c.item.trim();
+        contagem[itemNormalizado] = (contagem[itemNormalizado] || 0) + 1;
+      });
+
+      // Percorre as opções do select e esconde as que já atingiram seu limite
+      const options = selectItem.options;
+      for (let i = 0; i < options.length; i++) {
+        const option = options[i];
+        if (!option.value || option.value === 'outro') continue;
+
+        const qtd = contagem[option.value] || 0;
+        const limite = obterLimiteItem(option.value);
+
+        if (qtd >= limite) {
+          option.disabled = true;
+          option.style.display = 'none'; // Esconde o item do menu suspenso
+        } else {
+          option.disabled = false;
+          option.style.display = ''; // Mostra o item novamente caso seja removido
+        }
+      }
+    }
+
+    /* ==============================================
+       RENDERIZAÇÃO DA LISTA
+       ============================================== */
+
+    /** Cores para os avatares dos convidados */
+    const coresAvatar = [
+      '#D32F2F', '#1565C0', '#2E7D32', '#E65100',
+      '#6A1B9A', '#00838F', '#AD1457', '#4E342E',
+      '#283593', '#BF360C'
+    ];
+
+    /** Retorna uma cor baseada no nome (determinística) */
+    function corDoNome(nome) {
+      let hash = 0;
+      for (let i = 0; i < nome.length; i++) {
+        hash = nome.charCodeAt(i) + ((hash << 5) - hash);
+      }
+      return coresAvatar[Math.abs(hash) % coresAvatar.length];
+    }
+
+    /** Renderiza toda a lista de confirmados no DOM */
+    function renderizarLista() {
+      if (confirmadosCache.length === 0) {
+        listaEl.innerHTML = `
+          <div class="lista-vazia">
+            <span class="emoji-vazio">🏮</span>
+            <p>Nenhum convidado confirmou ainda...<br>Seja o primeiro! 🤠</p>
+          </div>
+        `;
+        contadorEl.innerHTML = '';
+        return;
+      }
+
+      listaEl.innerHTML = confirmadosCache.map((c, i) => `
+        <div class="confirmado-item" style="animation-delay: ${i * 0.05}s">
+          <div class="confirmado-avatar" style="background: ${corDoNome(c.nome)}">
+            ${c.nome.charAt(0)}
+          </div>
+          <div class="confirmado-info">
+            <div class="confirmado-nome">${escapeHtml(c.nome)}</div>
+            <div class="confirmado-item-nome">
+              <span class="emoji">📦</span> ${escapeHtml(c.item)}
+            </div>
+          </div>
+          <button
+            class="confirmado-remover"
+            data-id="${c.id}"
+            title="Remover ${escapeHtml(c.nome)}"
+            aria-label="Remover ${escapeHtml(c.nome)}"
+          >✕</button>
+        </div>
+      `).join('');
+
+      contadorEl.innerHTML = `
+        🎉 <span>${confirmadosCache.length}</span> confirmado${confirmadosCache.length > 1 ? 's' : ''}
+      `;
+    }
+
+    /** Previne injeção de HTML */
+    function escapeHtml(texto) {
+      const div = document.createElement('div');
+      div.textContent = texto;
+      return div.innerHTML;
+    }
+
+    /* ==============================================
+       EVENT DELEGATION — Botão Remover
+       (necessário porque os botões são gerados
+        dinamicamente pelo renderizarLista)
+       ============================================== */
+    listaEl.addEventListener('click', async (e) => {
+      const btn = e.target.closest('.confirmado-remover');
+      if (!btn) return;
+
+      const docId = btn.dataset.id;
+      const confirmado = confirmadosCache.find(c => c.id === docId);
+      if (!confirmado) return;
+
+      if (!confirm(`Remover ${confirmado.nome} da lista?`)) return;
+
+      try {
+        // Remove do Firestore — o onSnapshot atualiza a lista automaticamente
+        await deleteDoc(doc(db, 'confirmados', docId));
+        mostrarToast(`${confirmado.nome} foi removido da lista 👋`);
+      } catch (error) {
+        console.error('Erro ao remover:', error);
+        mostrarToast('Erro ao remover. Tente novamente! 😢', true);
+      }
+    });
+
+    /* ==============================================
+       LÓGICA DO FORMULÁRIO
+       ============================================== */
+
+    // Mostra/esconde o campo "Outro" quando selecionado
+    selectItem.addEventListener('change', () => {
+      if (selectItem.value === 'outro') {
+        campoOutro.classList.add('visivel');
+        inputOutro.focus();
+        inputOutro.required = true;
+      } else {
+        campoOutro.classList.remove('visivel');
+        inputOutro.required = false;
+        inputOutro.value = '';
+      }
+    });
+
+    // Envio do formulário — salva no Firestore
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const nome = inputNome.value.trim();
+      let item = selectItem.value;
+
+      // Se escolheu "Outro", pega o valor do campo de texto
+      if (item === 'outro') {
+        item = inputOutro.value.trim();
+        if (!item) {
+          mostrarToast('Por favor, digite o item que vai levar! 📝', true);
+          inputOutro.focus();
+          return;
+        }
+        item = '✨ ' + item;
+      }
+
+      if (!nome) {
+        mostrarToast('Por favor, digite seu nome! 😅', true);
+        inputNome.focus();
+        return;
+      }
+
+      // Verifica duplicata no cache local (atualizado em tempo real)
+      const jaExiste = confirmadosCache.some(
+        c => c.nome.toLowerCase() === nome.toLowerCase()
+      );
+
+      // Verifica se o item escolhido (caso não seja 'outro') já atingiu o seu limite
+      if (item !== 'outro') {
+        const qtdItem = confirmadosCache.filter(c => c.item === item).length;
+        const limite = obterLimiteItem(item);
+        if (qtdItem >= limite) {
+          mostrarToast(`O item "${item}" já atingiu o limite de escolhas (${limite})! Escolha outro. 🚫`, true);
+          return;
+        }
+      }
+
+      if (jaExiste) {
+        mostrarToast(`${nome}, você já confirmou presença! 🤠`, true);
+        return;
+      }
+
+      // Desabilita botão durante o envio
+      btnConfirmar.disabled = true;
+      btnConfirmar.textContent = '⏳ Enviando...';
+
+      try {
+        // Salva no Firestore — o onSnapshot renderiza automaticamente
+        await addDoc(confirmadosRef, {
+          nome,
+          item,
+          timestamp: Date.now()
+        });
+
+        // Feedback visual de sucesso
+        btnConfirmar.classList.add('sucesso');
+        btnConfirmar.textContent = '✅ Confirmado!';
+        setTimeout(() => {
+          btnConfirmar.classList.remove('sucesso');
+          btnConfirmar.textContent = '🎉 Confirmar Presença';
+          btnConfirmar.disabled = false;
+        }, 2000);
+
+        mostrarToast(`${nome} confirmou e vai levar ${item}! 🎉`);
+
+        // Limpa o formulário
+        form.reset();
+        campoOutro.classList.remove('visivel');
+        inputOutro.required = false;
+
+        // Scroll suave até o mural
+        setTimeout(() => {
+          document.getElementById('mural-card').scrollIntoView({
+            behavior: 'smooth',
+            block: 'center'
+          });
+        }, 300);
+
+      } catch (error) {
+        console.error('Erro ao salvar no Firestore:', error);
+        mostrarToast('Erro ao confirmar. Verifique sua conexão! 😢', true);
+        btnConfirmar.textContent = '🎉 Confirmar Presença';
+        btnConfirmar.disabled = false;
+      }
+    });
+
+    /* ==============================================
+       TOAST / NOTIFICAÇÃO
+       ============================================== */
+    let toastTimeout;
+    function mostrarToast(mensagem, erro = false) {
+      clearTimeout(toastTimeout);
+      toastEl.textContent = mensagem;
+      toastEl.className = 'toast' + (erro ? ' erro' : '');
+
+      // Força reflow para reiniciar animação
+      void toastEl.offsetWidth;
+      toastEl.classList.add('mostrar');
+
+      toastTimeout = setTimeout(() => {
+        toastEl.classList.remove('mostrar');
+      }, 3500);
+    }
+
+    /* ==============================================
+       BANDEIRINHAS — Geração Dinâmica
+       ============================================== */
+    function gerarBandeirinhas() {
+      const container = document.getElementById('bandeirinhas-row');
+      const quantidade = Math.ceil(window.innerWidth / 40) + 4;
+      let html = '';
+      for (let i = 0; i < quantidade; i++) {
+        html += '<div class="bandeirinha"></div>';
+      }
+      container.innerHTML = html;
+    }
+
+    /* ==============================================
+       PARTÍCULAS DECORATIVAS
+       ============================================== */
+    function gerarParticulas() {
+      const container = document.getElementById('particulas');
+      const cores = ['#D32F2F', '#FFC107', '#1565C0', '#2E7D32', '#E65100', '#FF7043'];
+      const quantidade = 15;
+
+      let html = '';
+      for (let i = 0; i < quantidade; i++) {
+        const cor = cores[i % cores.length];
+        const left = Math.random() * 100;
+        const delay = Math.random() * 6;
+        const duracao = 5 + Math.random() * 4;
+        const tamanho = 4 + Math.random() * 8;
+        html += `<div class="particula" style="
+          left: ${left}%;
+          background: ${cor};
+          animation-delay: ${delay}s;
+          animation-duration: ${duracao}s;
+          width: ${tamanho}px;
+          height: ${tamanho}px;
+        "></div>`;
+      }
+      container.innerHTML = html;
+    }
+
+    /* ==============================================
+       INICIALIZAÇÃO
+       ============================================== */
+    gerarBandeirinhas();
+    gerarParticulas();
+    // A lista é renderizada automaticamente pelo onSnapshot
+
+    // Lógica para copiar o Pix
+    const btnCopyPix = document.getElementById('btn-copy-pix');
+    if (btnCopyPix) {
+      btnCopyPix.addEventListener('click', () => {
+        const pixCode = document.getElementById('pix-code');
+        pixCode.select();
+        pixCode.setSelectionRange(0, 99999); // Para mobile
+        
+        try {
+          navigator.clipboard.writeText(pixCode.value);
+          btnCopyPix.textContent = 'Copiado!';
+          btnCopyPix.style.background = 'var(--verde)';
+          mostrarToast('Código Pix copiado para a área de transferência! 📋');
+          
+          setTimeout(() => {
+            btnCopyPix.textContent = 'Copiar';
+            btnCopyPix.style.background = 'var(--azul)';
+          }, 2000);
+        } catch (err) {
+          mostrarToast('Erro ao copiar. Selecione e copie manualmente! 😢', true);
+        }
+      });
+    }
+
+    // Regenera bandeirinhas ao redimensionar a janela
+    let resizeTimeout;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimeout);
+      resizeTimeout = setTimeout(gerarBandeirinhas, 250);
+    });
+  </script>
+
+</body>
+</html>
