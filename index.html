@@ -830,6 +830,7 @@
               <option value="🥣 Caldo de aipim">🥣 Caldo de aipim</option>
               <option value="🍢 Salsichão">🍢 Salsichão</option>
               <option value="🥟 Pastel">🥟 Pastel</option>
+              <option value="🥧 Empadão">🥧 Empadão</option>
             </optgroup>
 
             <optgroup label="🍰 Doces Tradicionais">
@@ -839,17 +840,14 @@
               <option value="🍬 Pé de moça">🍬 Pé de moça</option>
               <option value="🍮 Pingo de leite">🍮 Pingo de leite</option>
               <option value="🍭 Maçã do amor">🍭 Maçã do amor</option>
-              <option value="🍰 Bolo de milho">🍰 Bolo de milho</option>
-              <option value="🧁 Bolo de fubá">🧁 Bolo de fubá</option>
-              <option value="🍰 Bolo de cenoura">🍰 Bolo de cenoura</option>
-              <option value="🍡 Marshmallow + Refrigerante">🍡 Marshmallow + Refrigerante</option>
+              <option value="🍡 Marshmallow">🍡 Marshmallow</option>
               <option value="🍮 Cuscuz">🍮 Cuscuz</option>
             </optgroup>
 
             <optgroup label="🍟 Lanches e Petiscos">
               <option value="🥜 Amendoim salgado + refri">🥜 Pacote Amendoim salgado + refrigerante</option>
               <option value="🍕 Mini pizzas">🍕 Mini pizzas</option>
-              <option value="🍟 Salgadinho">🍟 Salgadinho</option>
+              <option value="🥨 Salgadinho">🥨 Salgadinho</option>
             </optgroup>
 
             <optgroup label="✏️ Outras Opções">
@@ -1086,17 +1084,20 @@
        ============================================== */
     // Itens específicos que podem ser escolhidos até 2 vezes
     const itensDuplos = [
-      "🌽 Milho cozido",
-      "🌭 Cachorro-quente",
       "🍢 Salsichão",
       "🥟 Pastel",
       "🍬 Paçoca + refri",
       "🍕 Mini pizzas",
-      "🍟 Salgadinho"
+      "🍮 Pingo de leite"
+    ];
+
+    // Itens específicos que podem ser escolhidos até 3 vezes
+    const itensTriplos = [
+      "🥨 Salgadinho"
     ];
 
     function obterLimiteItem(itemName) {
-      // Se estiver na lista de itens duplos, o limite é 2. Caso contrário, o limite é 1.
+      if (itensTriplos.includes(itemName)) return 3;
       return itensDuplos.includes(itemName) ? 2 : 1;
     }
 
@@ -1243,13 +1244,23 @@
 
       // Se escolheu "Outro", pega o valor do campo de texto
       if (item === 'outro') {
-        item = inputOutro.value.trim();
-        if (!item) {
+        const itemTexto = inputOutro.value.trim();
+        if (!itemTexto) {
           mostrarToast('Por favor, digite o item que vai levar! 📝', true);
           inputOutro.focus();
           return;
         }
-        item = '✨ ' + item;
+        if (itemTexto.toLowerCase().includes('bolo')) {
+          mostrarToast('Não é permitido levar bolo! 🚫', true);
+          inputOutro.focus();
+          return;
+        }
+        if (itemTexto.toLowerCase().includes('pipoca')) {
+          mostrarToast('Não é permitido levar pipoca! 🚫', true);
+          inputOutro.focus();
+          return;
+        }
+        item = '✨ ' + itemTexto;
       }
 
       if (!nome) {
